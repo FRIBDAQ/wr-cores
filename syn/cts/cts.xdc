@@ -198,7 +198,6 @@ create_generated_clock -name clk_ps_out [get_pins inst_wrc_board/inst_gthe4_rxpi
 
 set wr_gth {inst_wrc_board/inst_gth_channel/inst/gen_gtwizard_gthe4_top.gthe4_phy_gtwizard_gthe4_inst/gen_gtwizard_gthe4.gen_channel_container[1].gen_enabled_channel.gthe4_channel_wrapper_inst/channel_inst/gthe4_channel_gen.gen_gthe4_channel_inst[0].GTHE4_CHANNEL_PRIM_INST}
 
-create_generated_clock -name clk_500m [get_pins sync_clk_gen_inst/clk_500m_mmcme4_inst/CLKOUT0]
 create_generated_clock -name wr_ref_to_si5344 -source [get_pins "$wr_gth/TXOUTCLK"] -divide_by 1 [get_ports HP_SI5344_2_in_p]
 
 # GTH monitor clock
@@ -213,23 +212,8 @@ set_clock_groups -asynchronous \
   -group [get_clocks -include_generated_clocks si5344_clk500]
 
 
-# clk_ref_62m5_div2 = 16 ns = 8 clock periods of clk_500m which has 2 ns period
-# Setup requirement at edge 8, hold requirement at edge 7
-# See also:
-# https://www.xilinx.com/video/hardware/timing-exception-multicycle-path-constraints.html
-# See: "Multicycle Path and Positive phase shift" (due to the clk_ref_62m5_div2 to clk_500 delay through MMCME2_ADV)
-# Note:
-# If clk_ref_gth is sourced from BUFG_GT then use [get_clocks clk_ref_gth] <=> [get_clocks  "*clk_500m*"]
-# else if sourced from TXOUTCLK then use [get_clocks TXOUTCLK] <=> [get_clocks  "*clk_500m*"].
-#set_multicycle_path 2 -setup -from [get_clocks gth_txclk] -to [get_clocks  "*clk_500Mhz*"]
-#set_multicycle_path 1 -hold -from [get_clocks gth_txclk] -to [get_clocks  "*clk_500Mhz*"]
-#set_multicycle_path 3 -setup -start -from [get_clocks  "*clk_500Mhz*"] -to [get_clocks gth_txclk]
-#set_multicycle_path 2 -hold -start -from [get_clocks  "*clk_500Mhz*"] -to [get_clocks gth_txclk]
-
-set_multicycle_path 2 -setup -from [get_clocks -of_objects [get_pins "$wr_gth/TXOUTCLK"]] -to [get_clocks  "*clk_500m*"]
-set_multicycle_path 1 -hold -from [get_clocks -of_objects [get_pins "$wr_gth/TXOUTCLK"]] -to [get_clocks  "*clk_500m*"]
-set_multicycle_path 3 -setup -start -from [get_clocks  "*clk_500m*"] -to [get_clocks -of_objects [get_pins "$wr_gth/TXOUTCLK"]]
-set_multicycle_path 2 -hold -start -from [get_clocks  "*clk_500m*"] -to [get_clocks -of_objects [get_pins "$wr_gth/TXOUTCLK"]]
+# The external Si5344 phase is not modeled by STA. PPS and reset cross
+# through the existing synchronizers; no MMCM multicycle exceptions apply.
 
 # For dmonitor
 # Cf xapp1252

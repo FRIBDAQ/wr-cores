@@ -160,7 +160,7 @@ begin
       clk_500m_i  => clk_500m_i,
       rst_n_i     => rst_n_500m,
       pps_i       => pps_rise_500m,
-      clk_x_mhz_o => clk_10m_o
+      clk_x_mhz_o => clk_10m
     );
 
   cmp_gen_20_mhz: gen_x_mhz
@@ -218,27 +218,27 @@ begin
       clk_x_mhz_o => clk_125m
     );
 
-   clk_mux_o <= clk_125m  when clk_sel_i = "000" else
+   clk_mux <= clk_125m  when clk_sel_i = "000" else
                 clk_20m   when clk_sel_i = "001" else
                 clk_25m   when clk_sel_i = "010" else
                 clk_50m   when clk_sel_i = "011" else
                 clk_100m  when clk_sel_i = "100" else
                 '1';
               
---   clk_10m_oddr: ODDRE1
---   port map(
---     Q  => clk_10m_o,
---     C  => clk_500m,
---     D1 => clk_10m,
---     D2 => clk_10m,
---     SR => '0');
+   clk_10m_oddr: ODDRE1
+   port map(
+     Q  => clk_10m_o,
+     C  => clk_500m_i,
+     D1 => clk_10m,
+     D2 => clk_10m,
+     SR => '0');
     
---   clk_mux_oddr: ODDRE1
---   port map(
---     Q  => clk_mux_o,
---     C  => clk_500m,
---     D1 => clk_mux,
---     D2 => clk_mux,
---     SR => '0');
+   clk_mux_oddr: ODDRE1
+   port map(
+     Q  => clk_mux_o,
+     C  => clk_500m_i,
+     D1 => clk_mux,
+     D2 => clk_mux,
+     SR => '0');
 
 end Behavioral;

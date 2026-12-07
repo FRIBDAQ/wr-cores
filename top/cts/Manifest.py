@@ -1,6 +1,6 @@
 fetchto = "../../ip_cores"
 
-files = [ "cts_top.vhd",
+files = [ "gen_x_mhz.vhd", "sync_clk_generator.vhd", "cts_top.vhd",
           "mpsoc.bd", "mpsoc_map.vhd",
           "spi_master.vhd",
         ]

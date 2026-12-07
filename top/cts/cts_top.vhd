@@ -135,7 +135,6 @@ architecture top of cts_top is
   signal clk_mux : std_logic;
   signal clk_10m_o: std_logic;
   
-  signal clk_ref_forwarded : std_logic;
   signal clk_500m_ibuf     : std_logic;
   signal clk_500m          : std_logic;
 
@@ -446,20 +445,10 @@ begin
     wrpc_aux_o => wb_wrpc_aux_out
   );
 
-  -- Forward WR's 62.5 MHz reference to the second Si5344.
-  -- D1='1', D2='0': output follows the clock polarity.
-  u_si5344_ref_oddr : ODDRE1
-  port map (
-    C  => clk_ref,
-    D1 => '1',
-    D2 => '0',
-    SR => '0',
-    Q  => clk_ref_forwarded
-  );
-
+  -- Forward WR's 62.5 MHz reference directly to the second Si5344.
   u_si5344_ref_obuf : OBUFDS
   port map (
-    I  => clk_ref_forwarded,
+    I  => clk_ref,
     O  => HP_SI5344_2_in_p,
     OB => HP_SI5344_2_in_n
   );
