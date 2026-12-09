@@ -157,7 +157,7 @@ architecture top of cts_top is
 
   signal refclk1_int, refclk1 : std_logic;
 
-  -- SPI-EEPROM pin nets (driven by the PL spi_master).
+  -- SPI-EEPROM pin nets (driven by the PL cts_spi_master).
   signal ee_sck, ee_csn0, ee_csn1, ee_si, ee_so : std_logic;
   -- PL SPI master register interface (mpsoc_map @ 0x2000)
   signal spi_cs_reg, spi_tx_reg, spi_rx_reg : std_logic_vector(31 downto 0);
@@ -168,7 +168,7 @@ begin
   -- mpsoc_map registers SPI_CS/SPI_TX/SPI_RX (@ 0x2000).  Replaces the WR-core
   -- SYSCON bit-bang; CS is register-held across the bytes of a transaction and
   -- the master shifts one byte per SPI_TX write.
-  inst_spi_master : entity work.spi_master
+  inst_spi_master : entity work.cts_spi_master
     generic map (
       g_CLK_DIV => 8           -- 62.5 MHz / (2*8) = 3.9 MHz SCK (< 5 MHz max)
     )
@@ -239,7 +239,7 @@ begin
       wrf_src_o => open,
       abscal_txts_o => abscal_tx,
       abscal_rxts_o => abscal_rx,
-      -- WR-core SYSCON bit-bang SPI no longer used (PL spi_master drives the
+      -- WR-core SYSCON bit-bang SPI no longer used (PL cts_spi_master drives the
       -- EEPROM now); leave its pins unconnected.
       spi_sclk_o => open,
       spi_ncs_o => open,

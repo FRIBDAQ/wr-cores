@@ -2,7 +2,7 @@ fetchto = "../../ip_cores"
 
 files = [ "gen_x_mhz.vhd", "sync_clk_generator.vhd", "cts_top.vhd",
           "mpsoc.bd", "mpsoc_map.vhd",
-          "spi_master.vhd",
+          "cts_spi_master.vhd",
         ]
 
 modules = {

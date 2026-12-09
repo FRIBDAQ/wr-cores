@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- spi_master.vhd
+-- cts_spi_master.vhd
 -- Minimal SPI master, mode 0 (CPOL=0, CPHA=0), MSB first, 8 bits per transfer.
 --
 -- One byte per 'start' pulse.  Chip-select is NOT driven here: the caller holds
@@ -12,7 +12,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity spi_master is
+entity cts_spi_master is
   generic (
     g_CLK_DIV : positive := 64   -- clk cycles per half SCK period
   );
@@ -30,9 +30,9 @@ entity spi_master is
     mosi_o  : out std_logic;
     miso_i  : in  std_logic
   );
-end entity spi_master;
+end entity cts_spi_master;
 
-architecture rtl of spi_master is
+architecture rtl of cts_spi_master is
   type t_state is (IDLE, LOW_PH, HIGH_PH, FINISH);
   signal state  : t_state := IDLE;
   signal div    : integer range 0 to g_CLK_DIV-1 := 0;
